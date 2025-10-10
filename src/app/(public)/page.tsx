@@ -1,9 +1,15 @@
+import { Banner } from "@/components/Banner";
+import PopularFoodDeliveryCard from "@/components/PopularFoodDelivery";
+import Heading from "@/components/ui/Heading";
+
+
 
 
 const HomePage = () => {
     return (
-        <div>
-            this is home page 
+        <div >
+<Banner></Banner>
+<PopularFoodDeliveryCard></PopularFoodDeliveryCard>
         </div>
     );
 };

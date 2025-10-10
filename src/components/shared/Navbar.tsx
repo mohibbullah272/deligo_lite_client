@@ -17,9 +17,9 @@ import Logo from "./Logo"
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
   { href: "/", label: "Home", },
-  { href: "/About", label: "About" },
-  { href: "/Rides", label: "Rides" },
-  { href: "/Foods", label: "Foods" },
+  { href: "/about", label: "About" },
+  { href: "/rides", label: "Rides" },
+  { href: "/foods", label: "Foods" },
 ]
 
 export default function Navbar() {
