@@ -5,7 +5,9 @@ import FoodCard from "./shared/FoodCard";
 
 const PopularFoodDeliveryCard = async() => {
     const res = await fetch(`http://localhost:5000/restaurants`,{
-        cache:"force-cache"
+       next:{
+        revalidate:300
+       }
     })
     const data = await res.json()
     const restaurants = data.data

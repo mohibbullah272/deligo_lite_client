@@ -1,11 +1,13 @@
-// components/RestaurantPage.tsx
+
 'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
 import { IRestaurant } from '@/types/types';
+import { toast } from 'sonner';
+import { placeOrders } from './helpers/handlePlaceOrder';
 
-interface CartItem {
+export interface CartItem {
   name: string;
   price: number;
   quantity: number;
@@ -46,10 +48,31 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
   const totalPrice = cart.reduce((total, item) => {
     return total + (item.price * item.quantity);
   }, 0);
+  console.log(cart)
+  const handleOrder =async()=>{
+try {
+  const oderDetails = {
+    customerName: "Mohi",
+    customerEmail:"mohi@gmail.com",
+    restaurantId:restaurant._id,
+    items: cart,
+    totalAmount: totalPrice,
+    estimatedDelivery: restaurant.deliveryTime,
+  }
+  const order = await placeOrders(oderDetails)
+  if(order.data.restaurantId === restaurant._id){
+toast.success("Thanks for purchase order in progress")
+setCart([])
+  }
+} catch (error) {
+  toast.error('something went wrong please try again later')
+}
 
+
+  }
   return (
     <div className=" px-5 space-y-5">
-      {/* Restaurant Info */}
+  
       <div className="mb-8">
         <div className="relative h-96 w-full mb-4">
           <Image
@@ -64,7 +87,7 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
         <p className="text-gray-600">{restaurant.cuisineType}</p>
         <p className="text-gray-600">Delivery: {restaurant.deliveryTime}</p>
       </div>
-  {/* Cart Section */}
+
   <div className="border-t pt-8">
         <h2 className="text-2xl font-bold mb-4">Your Cart</h2>
         
@@ -72,7 +95,7 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
           <p className="text-gray-500">Your cart is empty</p>
         ) : (
           <div>
-            {/* Cart Items */}
+       
             {cart?.map((item, index) => (
               <div key={index} className="flex justify-between items-center border-b py-2">
                 <div>
@@ -92,28 +115,28 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
               </div>
             ))}
             
-            {/* Total and Order Button */}
+   
             <div className="mt-4">
               <div className="flex justify-between text-xl font-bold">
                 <span>Total:</span>
                 <span>{totalPrice.toFixed(2)} tk</span>
               </div>
               
-              <button className="w-full bg-primary text-white py-3 rounded-lg mt-4 hover:bg-gray-400">
+              <button onClick={handleOrder} className="w-full bg-primary text-white py-3 rounded-lg mt-4 hover:bg-gray-400">
                 Place Order
               </button>
             </div>
           </div>
         )}
       </div>
-      {/* Menu Section */}
+   
       <div className="mb-8">
         <h2 className="text-2xl font-bold mb-4">Menu</h2>
         
         <div className="grid gap-4">
           {restaurant?.menu?.map((food, index) => (
             <div key={index} className="border rounded-lg p-4 flex items-center">
-              {/* Food Image */}
+   
               <div className="relative w-20 h-20 mr-4">
                 <Image
                   src={food.image}
@@ -123,13 +146,12 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
                 />
               </div>
               
-              {/* Food Info */}
+ 
               <div className="flex-1">
                 <h3 className="font-semibold">{food.name}</h3>
                 <p className="text-green-600">{food.price} tk</p>
               </div>
-              
-              {/* Add to Cart Button */}
+       
               <button
                 onClick={() => addToCart(food.name, food.price)}
                 className="bg-primary text-white px-4 py-2 rounded hover:bg-gray-600"
