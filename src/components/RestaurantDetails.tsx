@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { IRestaurant } from '@/types/types';
 import { toast } from 'sonner';
-import { placeOrders } from './helpers/handlePlaceOrder';
+import { placeOrders } from './helpers/handleApiCalls';
 
 export interface CartItem {
   name: string;
@@ -48,7 +48,7 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
   const totalPrice = cart.reduce((total, item) => {
     return total + (item.price * item.quantity);
   }, 0);
-  console.log(cart)
+
   const handleOrder =async()=>{
 try {
   const oderDetails = {
@@ -61,7 +61,7 @@ try {
   }
   const order = await placeOrders(oderDetails)
   if(order.data.restaurantId === restaurant._id){
-toast.success("Thanks for purchase order in progress")
+toast.success("Thanks for purchase , order confirmed")
 setCart([])
   }
 } catch (error) {
