@@ -14,8 +14,14 @@ import {
 import Link from "next/link"
 import Logo from "./Logo"
 import { signOut, useSession } from "next-auth/react"
-import { LogOut } from "lucide-react"
+import { LogOut, ShoppingCart } from "lucide-react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
 
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const navigationLinks = [
   { href: "/", label: "Home", },
@@ -111,7 +117,13 @@ export default function Navbar() {
 {
  user.data?.user.name? (<div className="flex items-center gap-5">
   <div className="bg-red-500 text-white rounded-full p-2 ">
-    <p>{user?.data?.user?.name.slice(0,2).toUpperCase()}</p>
+    <DropdownMenu>
+  <DropdownMenuTrigger><p>{user?.data?.user?.name.slice(0,2).toUpperCase()}</p></DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem><Link className="flex items-center gap-2" href={'/food-order-confirm'}>Food Cart <ShoppingCart></ShoppingCart></Link></DropdownMenuItem>
+    <DropdownMenuItem><Link className="flex items-center gap-2" href={'/ride-confirm'}>Ride Cart <ShoppingCart></ShoppingCart></Link></DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
   </div>
   <Button variant="ghost"  onClick={()=>signOut()} className="flex  items-center gap-2">Logout <LogOut></LogOut></Button>
  </div>):(<div className="flex items-center gap-2">

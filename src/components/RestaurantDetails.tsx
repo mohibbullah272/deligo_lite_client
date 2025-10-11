@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { IRestaurant } from '@/types/types';
 import { toast } from 'sonner';
 import { placeOrders } from './helpers/handleApiCalls';
+import { useSession } from 'next-auth/react';
 
 export interface CartItem {
   name: string;
@@ -20,7 +21,7 @@ interface RestaurantPageProps {
 export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
 
   const [cart, setCart] = useState<CartItem[]>([]);
-
+  const user = useSession()
 
   const addToCart = (foodName: string, foodPrice: number) => {
 
@@ -51,9 +52,12 @@ export default function RestaurantDetails({ restaurant }: RestaurantPageProps) {
 
   const handleOrder =async()=>{
 try {
+  if(!user.data?.user.email){
+    return toast.error('please login first to place order')
+  }
   const oderDetails = {
-    customerName: "Mohi",
-    customerEmail:"mohi@gmail.com",
+    customerName: user.data?.user.name,
+    customerEmail:user.data?.user.email,
     restaurantId:restaurant._id,
     items: cart,
     totalAmount: totalPrice,

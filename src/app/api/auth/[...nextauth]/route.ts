@@ -1,6 +1,7 @@
 import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials";
 
+
 declare module "next-auth" {
     interface Session {
       user: {
@@ -53,9 +54,9 @@ export const authOptions = {
               return null;
             }
             const data = await res.json()
-            console.log(data)
+          
             const user = await data.data;
-            console.log(user)
+         
             if (user._id) {
               return {
                 id: user?._id,

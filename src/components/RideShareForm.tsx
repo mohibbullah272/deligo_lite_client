@@ -25,6 +25,7 @@ import {  useEffect, useState } from "react";
 import { availableRide, ConfirmRideApi } from "./helpers/handleApiCalls";
 import {  getVehicleIcon, getVehicleTypeText } from "./helpers/RideCardSwitch";
 import { toast } from "sonner";
+import { useSession } from "next-auth/react";
 
 const formSchema = z.object({
   pickup: z.string(),
@@ -82,13 +83,16 @@ const RideShareForm = () => {
 
     return () => clearTimeout(timeout);
   }, [destination]);
-
+const user = useSession()
   const handleConfirmRide = async(rider:any)=>{
+    if(!user.data?.user.email){
+      return toast.error('please login first to confirm ride')
+    }
     const confirmRide ={
        ...rideDetails,
         ...rider,
-        customerName:"Mohi", 
-        userEmail:"mohi@gmail.com"
+        customerName:user?.data?.user?.name, 
+        userEmail:user?.data?.user?.email
     }
   try {
    const result = await ConfirmRideApi(confirmRide)
