@@ -1,4 +1,4 @@
-
+"use client"
 import { Button } from "@/components/ui/button"
 import {
   NavigationMenu,
@@ -13,16 +13,19 @@ import {
 } from "@/components/ui/popover"
 import Link from "next/link"
 import Logo from "./Logo"
+import { signOut, useSession } from "next-auth/react"
+import { LogOut } from "lucide-react"
 
-// Navigation links array to be used in both desktop and mobile menus
+
 const navigationLinks = [
   { href: "/", label: "Home", },
   { href: "/about", label: "About" },
   { href: "/rides", label: "Rides" },
   { href: "/foods", label: "Foods" },
 ]
-
 export default function Navbar() {
+  const user = useSession()
+
   return (
     <header className="border-b px-4 md:px-6">
       <div className="flex h-16 items-center justify-between gap-4">
@@ -105,14 +108,21 @@ export default function Navbar() {
           </div>
         </div>
         {/* Right side */}
-        <div className="flex items-center gap-2">
-          <Button asChild variant="ghost" size="sm" className="text-sm">
-            <Link href="/signin">Sign In</Link>
-          </Button>
-          <Button asChild size="sm" className="text-sm">
-            <Link href="/signup">Get Started</Link>
-          </Button>
-        </div>
+{
+ user.data?.user.name? (<div className="flex items-center gap-5">
+  <div className="bg-red-500 text-white rounded-full p-2 ">
+    <p>{user?.data?.user?.name.slice(0,2).toUpperCase()}</p>
+  </div>
+  <Button variant="ghost"  onClick={()=>signOut()} className="flex  items-center gap-2">Logout <LogOut></LogOut></Button>
+ </div>):(<div className="flex items-center gap-2">
+ <Button asChild variant="ghost" size="sm" className="text-sm">
+   <Link href="/signin">Sign In</Link>
+ </Button>
+ <Button asChild size="sm" className="text-sm">
+   <Link href="/signup">Get Started</Link>
+ </Button>
+</div>)
+}
       </div>
     </header>
   )

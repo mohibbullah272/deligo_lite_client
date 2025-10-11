@@ -23,7 +23,7 @@ import {
 } from "./ui/select";
 import {  useEffect, useState } from "react";
 import { availableRide, ConfirmRideApi } from "./helpers/handleApiCalls";
-import { getVehicleColor, getVehicleIcon, getVehicleTypeText } from "./helpers/RideCardSwitch";
+import {  getVehicleIcon, getVehicleTypeText } from "./helpers/RideCardSwitch";
 import { toast } from "sonner";
 
 const formSchema = z.object({
@@ -95,6 +95,8 @@ const RideShareForm = () => {
 if(result.success === true){
     setRiders([])
     setRideDetails({})
+    setPickup('')
+    setDestination('')
     toast.success("booking successful")
 }
   } catch (error) {
@@ -133,6 +135,7 @@ if(result.success === true){
                   <Input
                     {...field}
                     value={pickup}
+                    required
                     onChange={(e) => {
                       field.onChange(e); 
                       setPickup(e.target.value);
@@ -178,6 +181,7 @@ if(result.success === true){
                 <FormControl>
                   <Input
                     {...field}
+                    required
                     value={destination}
                     onChange={(e) => {
                       field.onChange(e);
@@ -250,10 +254,12 @@ if(result.success === true){
       </Form>
       {riders && riders.map((rider,idx)=><div className="max-w-4xl mt-10 mx-auto" key={idx} >
 
-      <div className={`p-6 rounded-xl border-2 ${getVehicleColor(rider.vehicleType)} shadow-sm hover:shadow-md transition-shadow duration-300`}>
+      <div className={`p-6 rounded-xl border-2  shadow-sm hover:shadow-md transition-shadow duration-300`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-3">
+          <span className="border-4 p-2 rounded-full border-black">
           {getVehicleIcon(rider.vehicleType)}
+          </span>
           <span className="text-lg font-semibold text-gray-800 capitalize">
             {getVehicleTypeText(rider.vehicleType)}
           </span>
