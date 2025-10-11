@@ -47,6 +47,12 @@ export const getUserRide = async(email:string)=>{
   const rideDetails = data.data
   return rideDetails
 }
+export const getUserOrder = async(email:string)=>{
+  const res = await fetch(`http://localhost:5000/orders/${email}`)
+  const data = await res.json()
+  const orderDetails = data.data
+  return orderDetails
+}
 
 export const getRideDetails = async (rideId: string) => {
   try {
@@ -55,6 +61,20 @@ export const getRideDetails = async (rideId: string) => {
           throw new Error('Failed to fetch ride details');
       }
       const data = await response.json()
+      return data.data
+  } catch (error) {
+      console.error('Error fetching ride details:', error);
+      throw error;
+  }
+};
+export const getOrderDetails = async (orderId: string) => {
+  try {
+      const response = await fetch(`http://localhost:5000/orders/details/${orderId}`);
+      if (!response.ok) {
+          throw new Error('Failed to fetch ride details');
+      }
+      const data = await response.json()
+
       return data.data
   } catch (error) {
       console.error('Error fetching ride details:', error);

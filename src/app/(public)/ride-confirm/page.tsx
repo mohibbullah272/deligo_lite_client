@@ -14,7 +14,7 @@ const RideConfirmPage = () => {
     const [selectedRideDetails, setSelectedRideDetails] = useState<any>(null);
     const [loadingDetails, setLoadingDetails] = useState(false);
 
-    console.log(rides);
+
 
     useEffect(() => {
         getUserRide(user.data?.user.email as string)
