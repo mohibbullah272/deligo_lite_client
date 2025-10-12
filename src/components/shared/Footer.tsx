@@ -29,7 +29,6 @@ const defaultSections = [
       { name: "Home", href: "/" },
       { name: "Foods", href: "/foods" },
       { name: "Rides", href: "/rides" },
-      { name: "About", href: "/about" },
     ],
   },
   {

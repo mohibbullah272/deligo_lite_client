@@ -8,14 +8,13 @@ declare module "next-auth" {
         id: string;
         name?: string | null;
         email?: string | null;
-        image?: string | null;
+      
       };
     }
     interface User {
       id: string;
       name?: string | null;
       email?: string | null;
-      image?: string | null;
     }
   }
 export const authOptions = {
@@ -75,13 +74,13 @@ export const authOptions = {
       }),
     ],
     callbacks: {
-      async jwt({ token, user }) {
+      async jwt({ token, user }:{token:any,user:any}) {
         if (user) {
           token._id = user?._id;
         }
         return token;
       },
-      async session({ session, token }) {
+      async session({ session, token }:{session:any,token:any}) {
         if (session?.user) {
           session.user._id = token?._id as string;
         }

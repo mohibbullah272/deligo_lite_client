@@ -25,7 +25,6 @@ import {
 
 const navigationLinks = [
   { href: "/", label: "Home", },
-  { href: "/about", label: "About" },
   { href: "/rides", label: "Rides" },
   { href: "/foods", label: "Foods" },
 ]

@@ -23,7 +23,7 @@ export function LoginForm() {
     },
   })
   function onSubmit(value: z.infer<typeof formSchema>) {
-    console.log(value)
+   
     signIn("credentials",{
       callbackUrl:"/",
       ...value

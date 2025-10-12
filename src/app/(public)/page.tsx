@@ -1,7 +1,9 @@
 import { Banner } from "@/components/Banner";
+import { Faq } from "@/components/FAQ";
 import PopularFoodDeliveryCard from "@/components/PopularFoodDelivery";
 import RideShare from "@/components/RideShare";
-import Heading from "@/components/ui/Heading";
+
+import { Feature } from "@/components/WhyChooseUs";
 
 
 
@@ -12,6 +14,8 @@ const HomePage = () => {
 <Banner></Banner>
 <PopularFoodDeliveryCard></PopularFoodDeliveryCard>
 <RideShare></RideShare>
+<Feature></Feature>
+<Faq></Faq>
         </div>
     );
 };

@@ -126,7 +126,7 @@ if(result.success === true){
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="space-y-8 max-w-4xl mx-auto"
+          className="space-y-8 max-w-4xl mx-auto px-5"
         >
        
           <FormField

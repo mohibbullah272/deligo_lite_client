@@ -3,7 +3,7 @@
 export const placeOrders =async(orderDetails:any)=>{
 
 
-const res = await fetch(`http://localhost:5000/orders`,{
+const res = await fetch(`https://deligo-lite-server.onrender.com/orders`,{
     method:"POST",
     headers: {
         "Content-Type": "application/json",
@@ -19,7 +19,7 @@ return data
 
 export const availableRide = async(vehicleType:string)=>{
 
-const res = await fetch(`http://localhost:5000/rides/${vehicleType}`)
+const res = await fetch(`https://deligo-lite-server.onrender.com/rides/rider/${vehicleType}`)
 const data = await res.json()
 
  const rider =  data.data
@@ -27,7 +27,7 @@ const data = await res.json()
 }
 
 export const ConfirmRideApi = async(payload:any)=>{
-  const res = await fetch(`http://localhost:5000/rides`,{
+  const res = await fetch(`https://deligo-lite-server.onrender.com/rides`,{
     method:"POST",
     headers: {
         "Content-Type": "application/json",
@@ -42,13 +42,13 @@ return data
 
 
 export const getUserRide = async(email:string)=>{
-  const res = await fetch(`http://localhost:5000/rides/${email}`)
+  const res = await fetch(`https://deligo-lite-server.onrender.com/rides/user-ride/${email}`)
   const data = await res.json()
   const rideDetails = data.data
   return rideDetails
 }
 export const getUserOrder = async(email:string)=>{
-  const res = await fetch(`http://localhost:5000/orders/${email}`)
+  const res = await fetch(`https://deligo-lite-server.onrender.com/orders/user-order/${email}`)
   const data = await res.json()
   const orderDetails = data.data
   return orderDetails
@@ -56,7 +56,7 @@ export const getUserOrder = async(email:string)=>{
 
 export const getRideDetails = async (rideId: string) => {
   try {
-      const response = await fetch(`http://localhost:5000/rides/details/${rideId}`);
+      const response = await fetch(`https://deligo-lite-server.onrender.com/rides/${rideId}`);
       if (!response.ok) {
           throw new Error('Failed to fetch ride details');
       }
@@ -69,15 +69,15 @@ export const getRideDetails = async (rideId: string) => {
 };
 export const getOrderDetails = async (orderId: string) => {
   try {
-      const response = await fetch(`http://localhost:5000/orders/details/${orderId}`);
+      const response = await fetch(`https://deligo-lite-server.onrender.com/orders/${orderId}`);
       if (!response.ok) {
-          throw new Error('Failed to fetch ride details');
+          throw new Error('Failed to fetch  details');
       }
       const data = await response.json()
 
       return data.data
   } catch (error) {
-      console.error('Error fetching ride details:', error);
+      console.error('Error fetching  details:', error);
       throw error;
   }
 };

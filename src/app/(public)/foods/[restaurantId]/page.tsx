@@ -7,7 +7,7 @@ export default async function RestaurantPage({ params }:{
 }) {
 
   const {restaurantId} = await params
-  const res = await fetch(`http://localhost:5000/restaurants/${restaurantId}`);
+  const res = await fetch(`https://deligo-lite-server.onrender.com/restaurants/${restaurantId}`);
   const restaurant = await res.json();
 
   

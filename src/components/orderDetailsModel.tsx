@@ -7,7 +7,7 @@ interface OrderDetailsModalProps {
 
 const OrderDetailsModal = ({ isOpen, onClose, orderDetails, loading }: OrderDetailsModalProps) => {
     if (!isOpen) return null;
-console.log(orderDetails,"from ami")
+
     return (
         <div className="fixed inset-0 bg-black/5 backdrop-blur-sm bg-opacity-50 flex items-center justify-center p-4 z-50">
             <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">

@@ -4,7 +4,7 @@ import FoodCard from "./shared/FoodCard";
 
 
 const PopularFoodDeliveryCard = async() => {
-    const res = await fetch(`http://localhost:5000/restaurants`,{
+    const res = await fetch(`https://deligo-lite-server.onrender.com/restaurants`,{
        next:{
         revalidate:300
        }

@@ -4,7 +4,7 @@ import { IRestaurant } from "@/types/types";
 
 
 const AllFoods = async() => {
-    const res = await fetch(`http://localhost:5000/restaurants`,{next:{
+    const res = await fetch(`https://deligo-lite-server.onrender.com/restaurants`,{next:{
         revalidate:300
     }})
     const data = await res.json()
